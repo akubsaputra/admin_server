@@ -1,0 +1,9 @@
+{
+  "demo_user": {
+    "salt": null,
+    "hash": null,
+    "devices": {},
+    "max_devices": 1,
+    "expires": null
+  }
+}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block body %}
+<h3>Users</h3>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>User</th>
+      <th>Max Devices</th>
+      <th>Expires</th>
+      <th>Devices (count)</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for uname, u in users.items() %}
+    <tr>
+      <td>{{ uname }}</td>
+      <td>{{ u.max_devices or u.get('max_devices',1) }}</td>
+      <td>{{ u.expires or '-' }}</td>
+      <td>{{ (u.devices|length) if u.devices else 0 }}</td>
+      <td>
+        <a class="btn btn-sm btn-primary" href="{{ url_for('admin_edit', username=uname) }}">Edit</a>
+        <form style="display:inline" method="post" action="{{ url_for('admin_unbind', username=uname) }}">
+          <button class="btn btn-sm btn-warning">Unbind All</button>
+        </form>
+        <form style="display:inline" method="post" action="{{ url_for('admin_delete', username=uname) }}" onsubmit="return confirm('Hapus user {{ uname }} ?')">
+          <button class="btn btn-sm btn-danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
